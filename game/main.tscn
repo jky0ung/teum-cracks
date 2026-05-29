@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://b03ok31vp1f1y"]
+
+[ext_resource type="Script" uid="uid://bqmpwd5mfvxpc" path="res://main.gd" id="1"]
+[ext_resource type="Script" uid="uid://cxpynivq4ivvs" path="res://player.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(2200, 300)
+
+[sub_resource type="RectangleShape2D" id="leftwall_shape"]
+size = Vector2(60, 700)
+
+[sub_resource type="RectangleShape2D" id="divider_shape"]
+size = Vector2(24, 662)
+
+[sub_resource type="RectangleShape2D" id="cabinet_shape"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="fridge_shape"]
+size = Vector2(130, 320)
+
+[sub_resource type="RectangleShape2D" id="fridgetop_shape"]
+size = Vector2(127, 14)
+
+[sub_resource type="RectangleShape2D" id="climb_shape"]
+size = Vector2(9, 332.625)
+
+[sub_resource type="RectangleShape2D" id="hide_shape"]
+size = Vector2(120, 60)
+
+[sub_resource type="RectangleShape2D" id="roach_shape"]
+size = Vector2(26, 22)
+
+[node name="Main" type="Node2D" unique_id=267116961]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1481320560]
+offset_left = -400.0
+offset_top = -399.0
+offset_right = 2200.0
+offset_bottom = 1101.0
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1008998497]
+color = Color(0.5, 0.5, 0.55, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=385609899]
+position = Vector2(900, 630)
+
+[node name="Col" type="CollisionShape2D" parent="Floor" unique_id=816886839]
+shape = SubResource("floor_shape")
+
+[node name="Vis" type="ColorRect" parent="Floor" unique_id=374435274]
+offset_left = -1100.0
+offset_top = -150.0
+offset_right = 1100.0
+offset_bottom = 150.0
+color = Color(0.34, 0.3, 0.3, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=701882858]
+position = Vector2(-10, 150)
+
+[node name="Col" type="CollisionShape2D" parent="LeftWall" unique_id=503140488]
+shape = SubResource("leftwall_shape")
+
+[node name="Vis" type="ColorRect" parent="LeftWall" unique_id=476894216]
+offset_left = -30.0
+offset_top = -350.0
+offset_right = 30.0
+offset_bottom = 350.0
+color = Color(0.26, 0.24, 0.3, 1)
+
+[node name="Divider" type="StaticBody2D" parent="." unique_id=546668667]
+position = Vector2(252, 131)
+
+[node name="Col" type="CollisionShape2D" parent="Divider" unique_id=546196738]
+shape = SubResource("divider_shape")
+
+[node name="Vis" type="ColorRect" parent="Divider" unique_id=1880055041]
+offset_left = -12.0
+offset_top = -331.0
+offset_right = 12.0
+offset_bottom = 331.0
+color = Color(0.26, 0.24, 0.3, 1)
+
+[node name="Cabinet" type="StaticBody2D" parent="." unique_id=1877367413]
+position = Vector2(360, 360)
+
+[node name="Col" type="CollisionShape2D" parent="Cabinet" unique_id=1015284647]
+shape = SubResource("cabinet_shape")
+
+[node name="Vis" type="ColorRect" parent="Cabinet" unique_id=163499220]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+color = Color(0.42, 0.38, 0.34, 1)
+
+[node name="Fridge" type="StaticBody2D" parent="." unique_id=2115010957]
+position = Vector2(685, 320)
+
+[node name="Col" type="CollisionShape2D" parent="Fridge" unique_id=976737111]
+shape = SubResource("fridge_shape")
+disabled = true
+
+[node name="Vis" type="ColorRect" parent="Fridge" unique_id=2137180626]
+offset_left = -67.0
+offset_top = -160.0
+offset_right = 63.0
+offset_bottom = 160.0
+color = Color(0.42, 0.38, 0.34, 1)
+
+[node name="FridgeTop" type="StaticBody2D" parent="." unique_id=381697875]
+position = Vector2(685, 167)
+
+[node name="Col" type="CollisionShape2D" parent="FridgeTop" unique_id=142964276]
+position = Vector2(2.5, 0)
+shape = SubResource("fridgetop_shape")
+one_way_collision = true
+
+[node name="ClimbZone" type="Area2D" parent="." unique_id=925444844 groups=["climb"]]
+position = Vector2(617, 300)
+
+[node name="Col" type="CollisionShape2D" parent="ClimbZone" unique_id=1724161627]
+position = Vector2(2, 27.375)
+shape = SubResource("climb_shape")
+
+[node name="ClimbZoneRight" type="Area2D" parent="." unique_id=667888625 groups=["climb"]]
+position = Vector2(747, 300)
+
+[node name="Col" type="CollisionShape2D" parent="ClimbZoneRight" unique_id=1534211439]
+position = Vector2(2, 26.3125)
+shape = SubResource("climb_shape")
+
+[node name="HideZone" type="Area2D" parent="." unique_id=2013400187 groups=["hide"]]
+position = Vector2(360, 450)
+
+[node name="Col" type="CollisionShape2D" parent="HideZone" unique_id=1362109802]
+shape = SubResource("hide_shape")
+
+[node name="Crumb" type="ColorRect" parent="." unique_id=1566095829]
+offset_left = 695.0
+offset_top = 147.0
+offset_right = 705.0
+offset_bottom = 157.0
+color = Color(1, 0.92, 0.62, 1)
+
+[node name="Human" type="ColorRect" parent="." unique_id=705706192]
+offset_left = 1300.0
+offset_top = 120.0
+offset_right = 1420.0
+offset_bottom = 480.0
+color = Color(0.04, 0.04, 0.05, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1483187570]
+position = Vector2(90, 469)
+script = ExtResource("2")
+
+[node name="Col" type="CollisionShape2D" parent="Player" unique_id=1423383444]
+shape = SubResource("roach_shape")
+
+[node name="Vis" type="ColorRect" parent="Player" unique_id=200081282]
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 13.0
+offset_bottom = 11.0
+color = Color(0.7, 0.45, 0.26, 1)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=82298174]
+zoom = Vector2(1.5, 1.5)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1325274738]
+
+[node name="Hint" type="Label" parent="UI" unique_id=1372001519]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 700.0
+offset_bottom = 50.0
+text = "←→ 이동 / Shift 웅크리기 / 벽에서 ↑ 기어오르기"

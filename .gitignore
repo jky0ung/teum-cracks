@@ -1,0 +1,14 @@
+# Godot 4+
+.godot/
+
+# Godot 내보내기/빌드
+/export/
+/build/
+export_presets.cfg
+
+# macOS
+.DS_Store
+
+# 에디터 임시
+*.tmp
+*~
